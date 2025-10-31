@@ -22,8 +22,8 @@ def shop():
 def gallery():
     return render_template("gallery.html")
 
-@app.route("/occasions")
+@app.route("/services")
 def occasions():
-    return render_template("occasions.html")
+    return render_template("services.html")
 if __name__ == "__main__":
     app.run(debug=True, port=4000)

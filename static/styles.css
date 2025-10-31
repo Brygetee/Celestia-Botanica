@@ -321,7 +321,7 @@ html, body {
 
 
 /*-----------------------------------Category Styles------------------------------------*/
-/* ---------------- Categories Section ---------------- */
+
 #categories_section {
     padding: 80px 0;
 }
@@ -569,10 +569,8 @@ html, body {
   flex-direction: column;
   align-items: center;
   color: #5a3e2b;
-    background: linear-gradient(135deg, #C5C0AD 0%, #EAE7DC 100%);
-  /*background: linear-gradient(to bottom, #f8f3ea, #e6cfa2);*/
   padding-bottom: 80px;
-          background-image:
+  background-image:
       url("../static/images/linen_background.jpg");
 }
 
@@ -581,7 +579,7 @@ html, body {
   text-align: center;
   font-size: 45px;
   width: fit-content;
-  margin: 0px auto 20px;
+  margin: 0px auto 40px;
   color: #7b5b3a;
   letter-spacing: 1px;
   padding: 0px 30px;
@@ -595,7 +593,7 @@ html, body {
   border-radius: 5px;
   padding: 40px 50px;
   width: 70%;
-  margin: 140px auto 40px;
+  margin: 150px auto 40px;
   box-shadow: 0 8px 20px #7E746A;
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -636,11 +634,19 @@ html, body {
   text-decoration: none;
   font-weight: 600;
   transition: color 0.3s ease;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  text-align: right;
 }
 
 .gallery_link:hover {
   color: #7b5b3a;
 }
+
+#gallery_link_text{
+    text-align: right;
+}
+
 
 .about_us_page_img_container{
     display: flex;
@@ -653,15 +659,23 @@ html, body {
     border: 2px solid #c8a96a;
     border-radius: 5px;
     filter: sepia(0.1) saturate(1.1) brightness(1.05);
+    margin-bottom: 40px;
 }
 
 
 /*-----------------------------------Shop Page Styles--------------------------------------*/
 .shopping_page{
- background: #fffbfb;
+   /*  background-image:
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+        url("../static/images/linen_background.jpg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-attachment: fixed;
+    background-size: auto;
+    box-sizing: border-box;*/
+    padding-top: 115px;
+    background-color:white;
 }
-
-
 
 .shopping_page_grid{
     display: grid;
@@ -671,15 +685,32 @@ html, body {
 
 }
 .shopping_page_heading{
-    margin: 50px 0px 0px 50px;
+    margin: 20px auto auto 50px;
+    padding: 25px 0px 25px 0px;
     color: #6b4f3a;
+    width: 90%;
     text-align:center;
+        background-image:
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+        url("../static/images/linen_background.jpg")
+
 
 }
 
+.shopping_page_heading h1{
+    font-family: "Playfair Display", serif;
+    font-weight: 300;
+    font-size: 45px;
+    margin: 0px 0px 0px 0px;
+}
+.shopping_page_heading h3{
+    font-family: "Montserrat", sans-serif;
+     text-transform: uppercase;
+     font-weight: 400;
+}
 .product_layout{
-    width: 500px;
-    height: 500px;
+    width: 400px;
+    height: 400px;
     margin-top: 50px;
     margin-left: 20px;
     display: flex;
@@ -706,7 +737,7 @@ html, body {
     text-align: center;
     font-family: "Playfair Display", serif;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 400;
     margin: 10px auto 5px;
 }
 
@@ -715,6 +746,7 @@ html, body {
     font-family: "Playfair Display", serif;
     font-size: 16px;
     margin: 0px auto 5px;
+    color: #c8a96a;
 }
 .product_image{
   width: 100%;
@@ -723,7 +755,6 @@ html, body {
 }
 
 .product_image img{
-    border: 2px solid #c8a96a;
     box-shadow: 0 4px 4px #7E746A;
     height: 100%;
     width: 100%;
@@ -734,7 +765,6 @@ html, body {
 }
 
 .product_image img:hover{
-    border: 2px solid #c8a96a;
     box-shadow: 0 4px 4px #7E746A;
     transform: scale(1.18);
 }
@@ -760,15 +790,16 @@ html, body {
 }
 
 .gallery_title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Playfair Display", serif;
     font-size: 60px;
     color: #6b4f3a;
     margin-bottom: 0px;
+    font-weight: 300;
 
 }
 
 .gallery_subtitle {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Montserrat", sans-serif;
     font-size: 20px;
     color: #7c5a42;
     letter-spacing: 0.05em;
@@ -842,13 +873,24 @@ html, body {
 
 /*---------------------- Contact Page ----------------------*/
 .contact_page {
-    background: #f3e7d3;  /* soft cream background */
+    background-image:
+        url("../static/images/linen_background.jpg");
     min-height: 70vh;
     padding: 80px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+}
+.contact_page_container{
+   background-image:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+    url("../static/images/linen_background.jpg");
+
+  border-radius: 5px;
+  padding: 40px 50px;
+  width: 50%;
+  margin: 100px auto 40px;
 }
 
 .contact_page_heading {
@@ -857,14 +899,19 @@ html, body {
 }
 
 .contact_title {
-    font-family: "Pinyon Script", cursive;
-    font-size: 60px;
-    color: #6b4f3a;
-    margin-bottom: 10px;
+  text-align: center;
+  font-size: 45px;
+  width: fit-content;
+  margin: 0px auto 30px;
+  color: #7b5b3a;
+  letter-spacing: 1px;
+  padding: 0px 30px;
+  font-family: "Playfair Display", serif;
+  font-weight: 300;
 }
 
 .contact_subtitle {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Montserrat", sans-serif;
     font-size: 20px;
     color: #5a3e2b;
     line-height: 1.5;
@@ -873,16 +920,18 @@ html, body {
 .contact_form_wrapper {
     width: 100%;
     max-width: 600px;
+
 }
 
 .contact_form {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    justify-content: center;
 }
 
 .contact_form label {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Raleway", sans-serif;
     font-weight: 600;
     color: #5a3e2b;
     text-align: left;
@@ -894,7 +943,7 @@ html, body {
     padding: 12px 15px;
     border: 2px solid #c8a96a;
     border-radius: 6px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Playfair Display", serif;
     font-size: 16px;
     resize: vertical;
 }
@@ -908,12 +957,14 @@ html, body {
     border: 2px solid #c8a96a;
     border-radius: 14px;
     padding: 15px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Playfair Display", serif;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
     color: #6f5644;
     cursor: pointer;
     transition: all 0.4s ease;
+    margin: 20px auto;
+    width: 300px;
 }
 
 .contact_submit:hover {
