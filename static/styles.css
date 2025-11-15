@@ -31,7 +31,7 @@
 /*----------------------------------Header Styles-------------------------------------*/
 
 
-/*-----------Announcement bar----------------------------------------------------------*/
+/*-----------Announcement bar------------*/
 .announcement-bar{
     display: flex;
     justify-content: space-between;
@@ -55,15 +55,13 @@
 /*-----------------Top Header------------------*/
 
 .top_header{
-  position: absolute; /* sits on top of hero */
-  top: 0;
-  left: 0;
+  position: relative;
   width: 100%;
   height: 110px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 50px 0px 50px;
+  padding: 20px 0px 50px;
   z-index: 1000;
   background: transparent;
 }
@@ -72,7 +70,7 @@
     color: #c8a96a;
 }
 
-#Celestia_Botanica_Title{
+#Celestia_Botanica_Logo{
     text-align: center;
     margin: 0px;
     color: #f3eee0;
@@ -179,7 +177,8 @@
 /*----------------------------------Homepage Styles-------------------------------------*/
 body {
   font-family: "Playfair Display", serif;
-  background-color: #f3e7d3;
+    background-image:
+    url("../static/images/linen_background.jpg");
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -197,40 +196,8 @@ html, body {
 *, *::before, *::after {
   box-sizing: border-box;
 }
-/*----------------------------------Hero Styles (OLD IMAGE VERSION)-------------------------------------*/
-/*
-.hero_parent {
-  position: relative;
-  height: 72vh;
-  overflow: hidden;
-  border: 3px solid #5a3e2b;
-}
 
-.hero_parent img {
-  width: 100%;
-  height: 100%;
-  object-position: 40% bottom;
-  object-fit: cover;
-  display: block;
-  transition: transform 1.5s ease;
-}
-
-.hero_parent:hover img {
-    transform: scale(1.18);
-}
-
-.hero_parent::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(255, 255, 255, 0.04);
-}
-*/
-
-/*----------------------------------Hero Styles (VIDEO VERSION)-------------------------------------*/
+/*----------------------------------Hero Styles (RESPONSIVE VIDEO VERSION)-------------------------------------*/
 .hero_parent {
   position: relative;
   height: 100vh;
@@ -239,6 +206,7 @@ html, body {
 }
 
 .hero_parent video {
+  display: block;
   position: absolute;
   top: 0;
   left: 0;
@@ -246,10 +214,8 @@ html, body {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  z-index: 1; /* video behind overlay and text */
+  z-index: 1;
 }
-
-
 
 #hero_text {
   position: absolute;
@@ -259,17 +225,17 @@ html, body {
   color: #f3eee0;
   text-align: left;
   z-index: 3;
-  font-size: 95px;
+  font-size: clamp(2.5rem, 8vw, 5.9375rem);
   font-family: "Pinyon Script", cursive;
-  line-height:1;
+  line-height: 1;
   filter: drop-shadow(0 0 3px rgba(0,0,0,0.9));
   text-shadow: none;
 }
 
 #hero_text p {
   font-family: "Cormorant Garamond", serif;
-  font-size: 28px;
-  margin-top: 30px;
+  font-size: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: clamp(1rem, 3vw, 1.875rem);
   letter-spacing: -0.02em;
   font-weight: 600;
 }
@@ -278,16 +244,16 @@ html, body {
   border-radius: 14px;
   background: linear-gradient(145deg, #fdf6ec, #f5efe6);
   border: 2px solid #c8a96a;
-  height: 60px;
-  width: 340px;
-  padding: 0 22px;
-  font-size: 20px;
+  height: clamp(3rem, 5vw, 3.75rem);
+  width: clamp(16rem, 28vw, 21.25rem);
+  padding: 0 clamp(1rem, 2vw, 1.375rem);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
   font-family: 'Cormorant Garamond', serif;
   font-weight: 800;
   text-transform: none;
   letter-spacing: -0.02em;
   color: #6f5644;
-  margin-top: 25px;
+  margin-top: clamp(1rem, 2.5vw, 1.5625rem);
   cursor: pointer;
   box-shadow: 0 6px 15px rgba(90, 62, 43, 0.3);
   position: relative;
@@ -319,7 +285,6 @@ html, body {
   transform: translateY(-2px);
 }
 
-
 /*-----------------------------------Category Styles------------------------------------*/
 
 #categories_section {
@@ -332,11 +297,11 @@ html, body {
     linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
     url("../static/images/linen_background.jpg");
     padding: 60px 0;                   /* padding around cards */
-    border-radius: 15px;
+    border-radius: 5px;
     width: 90%;
     margin: 0 auto;
     box-shadow: 0 20px 50px rgba(111, 86, 68, 0.15);
-    border: 2px solid #c8a96a;
+    box-shadow: 0 8px 20px #7E746A;
 }
 
 #categories_wrapper {
@@ -346,30 +311,16 @@ html, body {
 }
 
 #categories_title {
-    font-family: "Pinyon Script", cursive;
-    font-size: 60px;
-    font-weight: 500;
+    font-family: "Playfair Display", serif;
+    font-size: 45px;
+    font-weight: 300;
     color: #6b4f3a;
     margin-bottom: 40px;
-    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
-    display: inline-block; /* makes the underline match text width */
     padding-bottom: 12px;  /* space between text and underline */
     position: relative;
 
 }
-/* Decorative underline */
-#categories_title::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 0px;
-    width: 200px;
-    height: 3px;
-    background-color: #c8a96a;
-    border-radius: 3px;
-    opacity: 0.9;
-    }
+
 
 
 #categories_title:hover {
@@ -379,12 +330,17 @@ html, body {
 .categories_frame {
     display: flex;
     justify-content: center;
-    gap: 70px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+     width: 100%;
+    flex-wrap: nowrap;
+    overflow: hidden;
 }
 
 /* Individual card */
 .category_card {
+    flex: 1 1 0; /* cards shrink evenly */
+    min-width: 0; /* prevents layout overflow */
     width: 280px;
     display: flex;
     flex-direction: column;
@@ -396,8 +352,10 @@ html, body {
 }
 
 .category_card img {
+
     width: 100%;
-    height: 300px;
+    height: auto;
+    max-height: 240px;
     object-fit: cover;
     border-radius: 14px;
     box-shadow: 0 10px 25px rgba(111, 86, 68, 0.15);
@@ -413,11 +371,11 @@ html, body {
 /* Category name under image */
 .category_name {
     font-family: "Cormorant Garamond", serif;
-    font-size: 22px;
+font-size: clamp(14px, 2vw, 20px);
     font-weight: 600;
     color: #6b4f3a;
     text-align: center;
-    margin-top: 16px;
+    margin-top: 10px;
     text-decoration: none;
     transition: color 0.3s ease;
     text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
@@ -427,35 +385,6 @@ html, body {
     color: #c8a96a;
     cursor: pointer;
 }
-
-/* Responsive adjustments */
-@media (max-width: 1200px) {
-    .categories_frame {
-        gap: 30px;
-    }
-}
-
-@media (max-width: 992px) {
-    .categories_frame {
-        justify-content: space-around;
-    }
-    .category_card {
-        width: 220px;
-    }
-}
-
-@media (max-width: 768px) {
-    .categories_frame {
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-    }
-    .category_card {
-        width: 80%;
-    }
-}
-
-
 
 /*celestia story*/
 
@@ -539,28 +468,6 @@ html, body {
     border: 1px solid rgba(200, 169, 106, 0.4);
     border-radius: 24px;
     pointer-events: none;
-}
-
-/* Responsive layout */
-@media (max-width: 992px) {
-    .celestia_story_inner {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 50px;
-    }
-
-    .celestia_story_text {
-        padding-right: 0;
-    }
-
-    .celestia_story_text h3::after {
-        margin: 15px auto 0;
-    }
-
-    .celestia_story_image {
-        width: 100%;
-        height: 400px;
-    }
 }
 
 /*-----------------------------------About Page------------------------------------*/
@@ -978,6 +885,42 @@ html, body {
     color: #fdf6ec;
     border-color: #fdf6ec;
 }
+/*---------------------------------------------FAQ PAGE-----------------------------------------------------------------*/
+.faq_page{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #5a3e2b;
+  padding-bottom: 80px;
+    background-image:
+        url("../static/images/linen_background.jpg");
+}
+
+.faq_section{
+  border-radius: 5px;
+  padding: 40px 50px;
+  width: 70%;
+  margin: 150px auto 40px;
+  box-shadow: 0 8px 20px #7E746A;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-image:
+     linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+     url("../static/images/linen_background.jpg");
+}
+
+#faq_page_title {
+  text-align: center;
+  font-size: 45px;
+  width: fit-content;
+  margin: 0px auto 40px;
+  color: #7b5b3a;
+  letter-spacing: 1px;
+  padding: 0px 30px;
+  font-family: "Playfair Display", serif;
+  font-weight: 300;
+}
+
 
 /*-----------------------------------Footer Styles------------------------------------*/
 
@@ -986,8 +929,8 @@ html, body {
   display: flex;
   justify-content: space-around;
   align-items: flex-start;
-  background: #DBC095;
-  color:  #5a3e2b;
+  background: #5a3e2b;
+  color: white;
   font-family: "Playfair Display", serif;
   padding: 40px 60px 20px;
   border-top: 2px solid #5a3e2b;
@@ -1035,10 +978,13 @@ html, body {
 .social-icons svg {
   width: 30px;
   height: 30px;
-
+}
 .social-icons svg:hover {
   fill: #6b5c4b;
 }
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
 
 /*  Footer Responsive Layout */
 @media (max-width: 768px) {
@@ -1055,5 +1001,90 @@ html, body {
     justify-content: center;
   }
 }
+/* Mobile - shrink container to fit video */
+@media (max-width: 768px) {
+  .hero_parent {
+    height: 56.25vw !important;
+    max-height: 70vh !important;
+  }
 
+  .hero_parent video {
+    object-fit: contain !important;
+  }
+}
 
+@media (max-width: 480px) {
+  .hero_parent {
+    height: 56.25vw !important;
+    max-height: 60vh !important;
+  }
+
+  .hero_parent video {
+    object-fit: contain !important;
+  }
+}
+
+/* Desktop override - MUST come AFTER mobile */
+@media (min-width: 769px) {
+  .hero_parent {
+    height: 100vh !important;
+    max-height: none !important;
+  }
+
+  .hero_parent video {
+    object-fit: cover !important;
+  }
+}
+/* Desktop nav links - visible by default */
+.desktop_nav_links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Hamburger menu - hidden by default */
+.hamburger_menu {
+    display: none;
+}
+
+/* MOBILE BREAKPOINT - Show hamburger, hide desktop links */
+@media (max-width: 768px) {
+    .desktop_nav_links {
+        display: none !important;
+    }
+
+    .hamburger_menu {
+        display: block;
+    }
+}
+
+/* DESKTOP BREAKPOINT - Show desktop links, hide hamburger */
+@media (min-width: 769px) {
+    .desktop_nav_links {
+        display: flex !important;
+    }
+
+    .hamburger_menu {
+        display: none !important;
+    }
+}
+/* MOBILE: Hide desktop logo and socials */
+@media (max-width: 768px) {
+    #Celestia_Botanica_Logo {
+        display: none !important;
+    }
+
+    .socials {
+        display: none !important;
+    }
+}
+
+/* DESKTOP: Show desktop logo and socials */
+@media (min-width: 769px) {
+    #Celestia_Botanica_Logo {
+        display: block !important;
+    }
+
+    .socials {
+        display: flex !important;
+    }
+}

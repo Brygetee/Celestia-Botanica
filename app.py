@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", homepage=True)
 
 @app.route("/about")
 def about():
@@ -25,5 +25,14 @@ def gallery():
 @app.route("/services")
 def occasions():
     return render_template("services.html")
+
+@app.route("/faq")
+def faq():
+    return render_template("faq.html")
+
+@app.route("/shipping_and_delivery")
+def shipping_and_delivery():
+    return render_template("shipping_and_delivery.html")
+
 if __name__ == "__main__":
-    app.run(debug=True, port=4000)
+    app.run(debug=True, port=4001)

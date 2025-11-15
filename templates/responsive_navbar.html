@@ -1,0 +1,84 @@
+<!-- Load an icon library to show a hamburger menu (bars) on small screens -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='responsive_navbar_styles.css') }}">
+
+<div class="nav_bar">
+    <!-- HAMBURGER MENU (Mobile only) -->
+    <div class="hamburger_menu">
+        <div class="topnav">
+            <a href="javascript:void(0);" class="icon" onclick="toggleMenu()">
+                <i class="fa fa-bars"></i>
+            </a>
+
+            <div id="myLinks">
+              <!-- Close Button (X) -->
+              <a href="javascript:void(0);" class="close_btn" onclick="toggleMenu()">
+                  <i class="fa fa-times"></i>
+              </a>
+                <!-- Mobile Logo at Top -->
+                <div class="mobile_logo_in_menu">
+                    <a href="/" class="title_link">
+                        <div class="mobile_site_title">Celestia Botanica</div>
+                        <div class="mobile_city_title">TAMPA</div>
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <a href="/">HOME</a>
+                <a href="/shop">SHOP</a>
+                <a href="/services">SERVICES</a>
+                <a href="/gallery">GALLERY</a>
+                <a href="/contact">CONTACT</a>
+                <a href="/about">ABOUT</a>
+
+                <!-- Mobile Socials at Bottom -->
+                <div class="mobile_socials_in_menu">
+                    <a href="https://www.instagram.com/celestiabotanicaflorist/?igsh=NW8xMmpmdDYwbGI0&utm_source=qr#" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Pinterest">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESKTOP NAV LINKS (Desktop only) -->
+    <div class="desktop_nav_links">
+        <div><a href="/" class="nav_link">HOME</a></div>
+        <div><a href="/shop" class="nav_link">SHOP</a></div>
+        <div><a href="/services" class="nav_link">SERVICES</a></div>
+        <div><a href="/gallery" class="nav_link">GALLERY</a></div>
+        <div><a href="/contact" class="nav_link">CONTACT</a></div>
+        <div><a href="/about" class="nav_link">ABOUT</a></div>
+    </div>
+</div>
+
+<script>
+function toggleMenu() {
+    var x = document.getElementById("myLinks");
+    if (x.style.display === "block") {
+        x.style.display = "none";
+    } else {
+        x.style.display = "block";
+    }
+}
+
+document.addEventListener('click', function(event) {
+    var menu = document.getElementById("myLinks");
+    var icon = document.querySelector(".icon");
+
+    if (menu && icon && menu.style.display === "block") {
+        if (!menu.contains(event.target) && !icon.contains(event.target)) {
+            menu.style.display = "none";
+        }
+    }
+});
+</script>
