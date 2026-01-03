@@ -7,26 +7,38 @@
     align-items: center;
     height: auto;
     width: auto;
+    z-index: 100;
 }
 
-/* Dropdown menu - Full screen on mobile */
+/* Dropdown menu */
 #myLinks {
     display: none;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
-        url("../static/images/linen_background.jpg");
+    background: #f8f3ec;
+
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 1000;
+    right: 0;
+    width: 100vw;
+    height: auto;
+    max-height: 100vh;
+    z-index: 9999;
     box-shadow: 0 8px 16px rgba(0,0,0,0.2);
     backdrop-filter: blur(10px);
     overflow-y: auto;
+    overflow-x: hidden;
     padding-top: 20px;
+    margin: 0;
+    border: none;
 }
 
+#myLinks::-webkit-scrollbar {
+    display: none;
+}
+#myLinks {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
 /* Mobile Logo in Menu */
 .mobile_logo_in_menu {
     display: block;
@@ -35,20 +47,20 @@
     color: #6b4f3a;
     border: 4px double #c8a96a;
     border-radius: 4px;
-    width: 200px;
-    padding: 8px 0;
+    width: 235px;
+    padding: 0px 0;
 }
 
 .mobile_logo_in_menu .mobile_site_title {
     font-family: "Pinyon Script", cursive;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 500;
     margin: 0;
 }
 
 .mobile_logo_in_menu .mobile_city_title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     margin: 0;
     padding-bottom: 5px;
@@ -62,7 +74,6 @@
     font-size: 18px;
     display: block;
     font-family: "Playfair Display", serif;
-    border-bottom: 1px solid rgba(200, 169, 106, 0.2);
     text-align: center;
 }
 
@@ -71,9 +82,10 @@
     display: flex;
     justify-content: center;
     gap: 20px;
-    padding: 30px 0 20px;
+    padding: 15px 0 15px;
     border-top: 1px solid rgba(200, 169, 106, 0.3);
     margin-top: 20px;
+    border-bottom: 1px solid rgba(200, 169, 106, 0.2);
 }
 
 .mobile_socials_in_menu svg {
@@ -92,9 +104,12 @@
     background: transparent;
     padding: 14px 16px;
     text-decoration: none;
-    font-size: 24px;
-    color: #f3eee0;
+    font-size: 20px;
+    color: #c8a96a;
     position: relative;
+    right: 35px;
+    bottom: 40px;
+
     text-shadow: 0 0 8px rgba(0,0,0,0.6);
     filter: drop-shadow(0 0 6px rgba(0,0,0,0.9));
 }
@@ -117,11 +132,19 @@
     color: #6b4f3a !important;
     padding: 10px !important;
     border: none !important;
+    border-bottom: none !important;
     background: transparent !important;
     cursor: pointer;
     z-index: 1001;
+     display: block !important;
 }
 
 .close_btn:hover {
     color: #c8a96a !important;
+    background: transparent !important;
+}
+/* Close icon size */
+.close_btn i.fa-times {
+    font-size: 20px !important;
+
 }

@@ -1,0 +1,321 @@
+/* ====================MOBILE RESPONSIVE STYLES========================*/
+
+
+/* -------FOOTER---------*/
+
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-top: #c8a96a solid 2px;
+  }
+
+  .footer-column {
+    width: 90%;
+    margin-bottom: 10px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .footer-column{
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .footer h4{
+    margin: 0 0 5px 0px;
+  }
+
+  .footer li{
+    margin-bottom: 0;
+
+  }
+  }
+/* ----------------------------
+   HERO CONTAINER RESPONSIVE
+---------------------------- */
+
+/* Mobile: shrink container to fit video */
+@media (max-width: 768px) {
+  .hero_parent {
+    height: 56.25vw !important;
+    max-height: 70vh !important;
+    border: none;
+  }
+
+  .hero_parent video {
+    object-fit: contain !important;
+  }
+}
+
+/* Extra small phones - further adjustments */
+@media (max-width: 480px) {
+  .hero_parent {
+    height: 56.25vw !important;
+    max-height: 60vh !important;
+  }
+
+  .hero_parent video {
+    object-fit: contain !important;
+  }
+}
+
+/* Desktop override - MUST come AFTER mobile */
+@media (min-width: 769px) {
+  .hero_parent {
+    height: 100vh !important;
+    max-height: none !important;
+  }
+
+  .hero_parent video {
+    object-fit: cover !important;
+  }
+}
+
+/* ----------------------------
+   NAVIGATION RESPONSIVE
+---------------------------- */
+
+/* Desktop nav links - visible by default */
+.desktop_nav_links {
+  display: flex;
+  gap: 20px;
+}
+
+/* Hamburger menu - hidden by default */
+.hamburger_menu {
+  display: none;
+}
+
+/* MOBILE BREAKPOINT - Show hamburger, hide desktop links */
+@media (max-width: 768px) {
+  .desktop_nav_links {
+    display: none !important;
+  }
+
+  .hamburger_menu {
+    display: block;
+  }
+}
+
+/* DESKTOP BREAKPOINT - Show desktop links, hide hamburger */
+@media (min-width: 769px) {
+  .desktop_nav_links {
+    display: flex !important;
+  }
+
+  .hamburger_menu {
+    display: none !important;
+  }
+}
+
+/* MOBILE: Hide desktop logo and socials */
+@media (max-width: 768px) {
+  #Celestia_Botanica_Logo {
+    display: none !important;
+  }
+
+  .socials {
+    display: none !important;
+  }
+}
+
+/* DESKTOP: Show desktop logo and socials */
+@media (min-width: 769px) {
+  #Celestia_Botanica_Logo {
+    display: block !important;
+  }
+
+  .socials {
+    display: flex !important;
+  }
+}
+
+/* MOBILE: Position hamburger in top-LEFT corner */
+@media (max-width: 768px) {
+  .nav_bar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: auto;
+    padding-left: 0;
+    z-index: 100;
+  }
+
+  .hamburger_menu {
+    display: block;
+  }
+
+  .topnav a.icon {
+    padding: 10px;
+  }
+}
+
+/* Extra small phones - adjust nav bar */
+@media (max-width: 480px) {
+  .nav_bar {
+    top: 15px;
+    left: 15px;
+  }
+}
+
+/* ----------------------------
+   HERO TEXT & BUTTON RESPONSIVE
+---------------------------- */
+
+/* Mobile Hero Adjustments - SMALLER text and button */
+@media (max-width: 768px) {
+  body {
+    background-image:
+      url("../static/images/linen_background.jpg") !important;
+    background-size: 100% !important;
+    background-repeat: no-repeat, repeat !important;
+  }
+
+  #hero_text {
+    top: 50% !important;
+    left: 5% !important;
+    transform: translateY(-50%) !important;
+    font-size: 4rem !important; /* Change font size here */
+    max-width: 85%; /* Leave room for hamburger */
+  }
+
+  #hero_text p {
+    font-size: 0.85rem !important; /* Change paragraph font size here */
+    margin-top: 0.5rem !important;
+  }
+
+  #homepage_shop_button {
+    height: 2.5rem !important;
+    width: 13rem !important;
+    font-size: 0.8rem !important; /* Change button font size here */
+    margin-top: 0.75rem !important;
+    padding: 0 0.75rem !important;
+  }
+
+  /* MOBILE adjustments for homepage categories section */
+  #categories_background {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+      url("../static/images/linen_background.jpg") !important;
+    background-size: 100% !important;
+    background-repeat: no-repeat, repeat !important;
+    background-position: center top, 0 0 !important;
+    padding: 5px 0px 20px 0px;
+    box-shadow: none;
+    border: 3px double #6b4f3a;
+  }
+
+  #categories_section {
+    padding: 10px 0px;
+    margin: 10px 0px 15px 0px;
+  }
+
+  #categories_title {
+    font-size: 1.6rem; /* Change category title font size here */
+    margin-bottom: 5px;
+    margin-top: 10px;
+    font-weight: 600px;
+  }
+
+  .categories_frame {
+    gap: 10px;
+  }
+
+  .category_card img {
+    height: 80px;
+    width: 80px;
+    border: 1px solid #6b4f3a;
+  }
+
+  .category_name {
+    font-weight: 700;
+    text-shadow: none;
+    font-size: 0.65rem; /* Change category name font size here */
+  }
+
+  /* Celestia Story on homepage */
+  .celestia_story {
+    width: 100vw;
+    height: 40vh;
+    padding-top: 15px;
+  }
+
+  .celestia_story h3 {
+    font-size: 20px; /* Change story heading font size here */
+    text-align: center;
+  }
+
+  .celestia_story_text h3::after {
+    height: 0px;
+    width: 0px;
+  }
+
+  .celestia_story_inner {
+    flex-direction: column;
+    padding-top: 5px;
+    gap: 0px;
+    width: 100%;
+  }
+
+  .celestia_story_inner img {
+    height: 150px;
+    width: 300px;
+  }
+
+  .celestia_story_inner p {
+    font-size: 9px; /* Change story paragraph font size here */
+    text-align: center;
+    margin: 9px 30px;
+  }
+
+  .celestia_story::before {
+    top: 10px;
+    bottom: 10px;
+  }
+}
+
+/* Extra small phones - further adjustments */
+@media (max-width: 480px) {
+  #hero_text {
+    top: 50% !important;
+    left: 3% !important;
+    font-size: 30px !important; /* Change font size here */
+    max-width: 80%;
+  }
+
+  #hero_text p {
+    font-size: 0.7rem !important; /* Change paragraph font size here */
+    margin-top: 0.4rem !important;
+  }
+
+  #homepage_shop_button {
+    height: 2.25rem !important;
+    width: 10rem !important;
+    font-size: 0.7rem !important; /* Change button font size here */
+    padding: 0 0.5rem !important;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #hero_text {
+    font-size: 3.5rem !important; /* Change font size here */
+  }
+
+  #hero_text p {
+    font-size: 1.2rem !important; /* Change paragraph font size here */
+  }
+
+  #homepage_shop_button {
+    height: 3rem !important;
+    width: 16rem !important;
+    font-size: 1rem !important; /* Change button font size here */
+  }
+}
