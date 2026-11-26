@@ -4,35 +4,32 @@
 {% block content %}
 <div class="Homepage">
 
-  {# Hero section with custom header and video #}
   {% include "hero.html" %}
 
   {# Categories Section #}
   <section id="categories_section">
     <div id="categories_background">
       <div id="categories_wrapper">
-        <h2 id="categories_title">FOR EVERY MOMENT</h2>
+        <h2 ><a id="categories_title" href="{{url_for('occasions')}}">FOR EVERY MOMENT</a></h2>
 
         <div class="categories_frame">
-          <a href="/luxury-arrangements" class="category_card">
-            <img src="{{ url_for('static', filename='images/cropped_red_roses.jpg') }}" alt="Luxury Arrangements">
-            <div class="category_name">LUXURY ARRANGEMENTS</div>
-          </a>
 
-          <a href="/seasonal-collections" class="category_card">
-            <img src="{{ url_for('static', filename='images/fall_flowers.jpg') }}" alt="Seasonal Collections">
-            <div class="category_name">SEASONAL COLLECTIONS</div>
-          </a>
-
-          <a href="/occasions-celebrations" class="category_card">
-            <img src="{{ url_for('static', filename='images/wedding_bouquet.png') }}" alt="Occasions & Celebrations">
+          <a href="/occasions" class="category_card">
+            <img src="{{ url_for('static', filename='images/wedding_ring.jpg') }}" alt="Occasions & Celebrations"><br>
             <div class="category_name">OCCASIONS & CELEBRATIONS</div>
           </a>
 
-          <a href="/exclusive-editions" class="category_card">
-            <img src="{{ url_for('static', filename='images/yellow_bouquet.jpg') }}" alt="Exclusive Editions">
-            <div class="category_name">EXCLUSIVE EDITIONS</div>
+          <a href="/luxury-arrangements" class="category_card">
+            <img src="{{ url_for('static', filename='images/red_roses.jpg') }}" alt="Luxury Arrangements"><br>
+            <div class="category_name">EVERYDAY BOUQUETS &<br> LUXURY ARRANGEMENTS</div>
           </a>
+
+          <a href="/seasonal-collections" class="category_card">
+            <img src="{{ url_for('static', filename='images/fall_flowers_cropped.jpg') }}" alt="Seasonal Collections"><br>
+            <div class="category_name">SEASONAL COLLECTIONS</div>
+          </a>
+
+
         </div>
       </div>
     </div>
@@ -42,16 +39,14 @@
   <section class="celestia_story">
     <div class="celestia_story_inner">
       <div class="celestia_story_image">
-        <img src="{{ url_for('static', filename='images/about_white_flowers.jpg') }}" alt="White flower arrangement">
+        <img src="{{ url_for('static', filename='images/single_flower_hero_image.jpg') }}" alt="two yellow flowers">
       </div>
       <div class="celestia_story_text">
         <h3>The Celestia Botanica Difference</h3>
         <p>
           At Celestia Botanica, we believe flowers should feel as special as the moments they celebrate.
-          That’s why we partner with local growers to bring you arrangements that are fresh, thoughtful, and uniquely designed.
-          Our designs are made to feel personal, intentional, and unforgettable.
-          Each stem is carefully chosen for quality and longevity.
-          When you choose Celestia Botanica, you’re supporting local artisans and a floral experience that feels truly one-of-a-kind.
+          We partner with local growers to create fresh, thoughtfully designed arrangements that feel personal, intentional, and unforgettable.
+          Every stem is chosen for quality and longevity, giving you a floral experience that feels truly one-of-a-kind.
         </p>
       </div>
     </div>

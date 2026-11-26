@@ -1,72 +1,65 @@
-<!-- OLD HERO (commented out so you can easily revert) -->
-<!--
-<div class="hero_parent">
-    <img src="static/images/single_flower_hero_image_cropped.jpg">
-
-    <div id="hero_text">
-        For Moments Worth<br>Remembering
-        <p>Artisanal arrangements crafted with elegance</p>
-        <p>Delivered to your door or ready for pickup</p>
-        <button id="homepage_shop_button"><b>DISCOVER YOUR PERFECT BOUQUET</b></button>
+<!--Announcement Bar-->
+<div class="announcement-bar">
+    <div class="announcement-left">
+        Locally Sourced, Hand-Arranged Flowers — <b>Freshly Delivered to Your Door</b>
+    </div>
+    <div class="announcement-right">
+        Custom Arrangements Available — <b>Made Just for You</b>
     </div>
 </div>
--->
 
-<!-- NEW HERO WITH VIDEO -->
 <div class="hero_parent">
-<video autoplay muted loop playsinline>
-    <source src="static/images/Wedding_flower_video.mp4" type="video/mp4">
+<video autoplay muted loop playsinline id="hero-video">
+    <source src="static/images/hero_flower_video.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
     <!--Logo Header-->
-<div class="top_header">
+<div class="top_header hero_header">
     <!----Nav Bar---->
-<div class="nav_bar">
+<div class="nav_bar hero_header" >
     {% include "responsive_navbar.html"%}
 
 
 </div>
 
     <div id="Celestia_Botanica_Logo">
-    <a href="/" class="title_link">
         <div id="site_title"><span>Celestia Botanica</span></div>
-        <div id="city_title">TAMPA</div>
+        <div id="city_title">FLORAL BOUTIQUE</div>
     </a>
     </div>
 
-    <div class="socials">
+    <div class="socials hero_header">
 <!-- Instagram -->
       <a href="https://www.instagram.com/celestiabotanicaflorist/?igsh=NW8xMmpmdDYwbGI0&utm_source=qr#" aria-label="Instagram">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram-icon lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
       </a>
 
-      <!-- Facebook -->
+      <!-- Facebook
       <a href="#" aria-label="Facebook">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook-icon lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      </a>
+      </a>-->
 
       <!-- Pinterest-->
       <a href="#" aria-label="Pinterest">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pin-icon lucide-pin"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
       </a>
 
+
         <!-- Email-->
-  <a href="#" aria-label="Email">
+  <a href="{{url_for('contact')}}" aria-label="Email">
     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-icon lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
   </a>
     </div>
 </div>
 
-
-
-    <!--hero text    -->
+    <!--Hero text-->
     <div id="hero_text">
-
-        Custom Floral Arrangement Design
-        <p>FLORALS HANDCRAFTED FOR EVERY OCCASION</p>
-
-
-
-        <button id="homepage_shop_button"><b>DISCOVER YOUR PERFECT ARRANGEMENT</b></button>
+        Custom Floral Arrangements
+        <p>FROM EVERYDAY BOUQUETS TO WEDDING FLORALS</p>
+        <a href="{{ url_for('shop') }}" id="homepage_shop_button"><b>DISCOVER YOUR ARRANGEMENT</b></a>
     </div>
 </div>
+
+<script>
+    document.getElementById("hero-video").playbackRate = 0.9;
+</script>
