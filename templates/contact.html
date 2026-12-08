@@ -4,72 +4,176 @@
 {% block content %}
 <div class="contact_page">
     <div class="contact_page_container">
-    <div class="contact_page_heading">
-        <h1 class="contact_title">GET IN TOUCH</h1>
-            <div class="social-icons">
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/celestiabotanicaflorist/?igsh=NW8xMmpmdDYwbGI0&utm_source=qr#" aria-label="Instagram">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram-icon lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-      </a>
+        <div class="contact_page_heading">
+            <h1 class="contact_title">GET IN TOUCH</h1>
+            <p class="contact_subtitle">We would love to hear from you! Please fill out the form below.</p>
+        </div>
 
-      <!-- Facebook -->
-      <a href="#" aria-label="Facebook">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook-icon lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      </a>
+        <div class="contact_form_wrapper">
+            <form class="contact_form" method="post">
 
-      <!-- Pinterest-->
-      <a href="#" aria-label="Pinterest">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pin-icon lucide-pin"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-      </a>
+                <fieldset>
+                    <legend>What can we help you with?</legend>
+                    <div class="choice_group">
+                        <input type="radio" id="custom_arrangement" name="reason" value="custom_arrangement" required>
+                        <label for="custom_arrangement">Custom Arrangement</label>
 
-        <!-- Email-->
-  <a href="#" aria-label="Email">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-icon lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-  </a>
-    </div>
-        <p class="contact_subtitle">We would love to hear from you! Please fill out the form below.</p>
-    </div>
+                        <input type="radio" id="wedding_event_florals" name="reason" value="wedding_event_florals">
+                        <label for="wedding_event_florals">Wedding / Event Florals</label>
 
-    <div class="contact_form_wrapper">
-        <form class="contact_form">
+                        <input type="radio" id="pricing_inquiry" name="reason" value="pricing_inquiry">
+                        <label for="pricing_inquiry">Pricing Inquiry</label>
 
-            <fieldset class="reason">
-            <legend>What can we help you with?</legend>
-            <input type="radio" id="custom_arrangement" value="Custom Arrangement" name="reason">
-            <label for="custom_arrangement">Custom Arrangement</label>
+                        <input type="radio" id="delivery_question" name="reason" value="delivery_question">
+                        <label for="delivery_question">Delivery Question</label>
 
-            <input type="radio" id="wedding_event_florals" value="Wedding/Event Florals" name="reason">
-            <label for="wedding_event_florals">Wedding/Event Florals</label>
+                        <input type="radio" id="other" name="reason" value="other">
+                        <label for="other">Other</label>
+                    </div>
+                </fieldset>
 
-            <input type="radio" id="pricing_inquiry" value="pricing_inquiry" name="reason">
-            <label for="pricing_inquiry">Pricing Inquiry</label>
+                <fieldset>
+                    <legend>Contact Information</legend>
+                    <div class="field_row">
+                        <div class="field">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" autocomplete="tel">
+                        </div>
+                        <div class="field">
+                            <label for="instagram">Instagram Handle</label>
+                            <input type="text" id="instagram" name="instagram" placeholder="@yourhandle">
+                        </div>
+                        <div class="field field_wide">
+                            <label for="contact_method">Best way to reach you</label>
+                            <select id="contact_method" name="contact_method">
+                                <option value="">Select one</option>
+                                <option value="email">Email</option>
+                                <option value="instagram">Instagram DM</option>
+                                <option value="phone_call">Phone call</option>
+                                <option value="text">Text message</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <input type="radio" id="delivery_question" value="delivery_question" name="reason">
-            <label for="delivery_question">Delivery Question</label>
+                <fieldset>
+                    <legend>Your Vision</legend>
+                    <div class="field_row">
+                        <div class="field">
+                            <label for="occasion">Occasion</label>
+                            <select id="occasion" name="occasion">
+                                <option value="">Select one</option>
+                                <option value="birthday">Birthday</option>
+                                <option value="anniversary">Anniversary</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="sympathy">Sympathy</option>
+                                <option value="new_baby">New Baby</option>
+                                <option value="corporate">Corporate</option>
+                                <option value="just_because">Just Because</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="needed_by">Date Needed</label>
+                            <input type="date" id="needed_by" name="needed_by">
+                        </div>
+                        <div class="field">
+                            <label for="budget">Budget</label>
+                            <select id="budget" name="budget">
+                                <option value="">Select a range</option>
+                                <option value="under_100">Under $100</option>
+                                <option value="100_200">$100 – $200</option>
+                                <option value="200_400">$200 – $400</option>
+                                <option value="400_plus">$400+</option>
+                                <option value="not_sure">Not sure yet</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="palette">Colors &amp; Favorite Blooms</label>
+                            <input type="text" id="palette" name="palette" placeholder="Blush, ivory, garden roses">
+                        </div>
+                        <div class="field field_wide">
+                            <label for="inspiration">Inspiration Link</label>
+                            <input type="url" id="inspiration" name="inspiration" placeholder="Pinterest or Instagram link">
+                        </div>
+                    </div>
 
-            <input type="radio" id="other" value="other" name="reason">
-            <label for="other">Other</label>
-            </fieldset>
+                    <div class="conditional event_details">
+                        <div class="field">
+                            <label for="venue">Venue</label>
+                            <input type="text" id="venue" name="venue" placeholder="Venue name or location">
+                        </div>
+                        <div class="field">
+                            <label for="guest_count">Guest Count</label>
+                            <input type="number" id="guest_count" name="guest_count" min="1" placeholder="Approximate">
+                        </div>
+                    </div>
+                </fieldset>
 
-            <fieldset>
-                <legend>Contact Information</legend>
-            <label for="name">*Name</label>
-            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <fieldset>
+                    <legend>Delivery or Pickup</legend>
+                    <div class="choice_group">
+                        <input type="radio" id="fulfill_delivery" name="fulfillment" value="delivery">
+                        <label for="fulfill_delivery">Delivery</label>
 
-            <label for="email">*Email</label>
-            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <input type="radio" id="fulfill_pickup" name="fulfillment" value="pickup">
+                        <label for="fulfill_pickup">Pickup</label>
 
-            <label for="phone">Phone (Optional)</label>
-            <input type="tel" id="phone" name="phone" placeholder="(123)456-7890">
-            </fieldset>
+                        <input type="radio" id="fulfill_undecided" name="fulfillment" value="undecided">
+                        <label for="fulfill_undecided">Not Sure Yet</label>
+                    </div>
 
+                    <div class="conditional delivery_details">
+                        <div class="field field_wide">
+                            <label for="delivery_address">Delivery Address</label>
+                            <input type="text" id="delivery_address" name="delivery_address" placeholder="Street address" autocomplete="street-address">
+                        </div>
+                        <div class="field">
+                            <label for="delivery_city">City</label>
+                            <input type="text" id="delivery_city" name="delivery_city" autocomplete="address-level2">
+                        </div>
+                        <div class="field">
+                            <label for="delivery_zip">Zip Code</label>
+                            <input type="text" id="delivery_zip" name="delivery_zip" inputmode="numeric" autocomplete="postal-code">
+                        </div>
+                        <div class="field field_wide">
+                            <label for="card_message">Card Message</label>
+                            <input type="text" id="card_message" name="card_message" placeholder="Anything you'd like written on the card">
+                        </div>
+                    </div>
+                </fieldset>
 
-            <label for="message">*Message</label>
-            <textarea id="message" name="message" placeholder="Send Us Any Questions Or Comments You May Have." required></textarea>
+                <fieldset>
+                    <legend>Tell Us More</legend>
+                    <div class="field">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Share anything you'd like us to know." required></textarea>
+                    </div>
+                    <div class="field field_spaced">
+                        <label for="referral">How did you find us?</label>
+                        <select id="referral" name="referral">
+                            <option value="">Select one</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="friend">Friend or family</option>
+                            <option value="search">Google search</option>
+                            <option value="event">Event or venue</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </fieldset>
 
-            <button type="submit" class="contact_submit">SEND MESSAGE</button>
-        </form>
-    </div>
+                <button type="submit" class="contact_submit">Send Inquiry</button>
+                <p class="form_note">Every inquiry receives a personal reply. We look forward to connecting with you.</p>
+            </form>
+        </div>
     </div>
 </div>
 {% endblock %}

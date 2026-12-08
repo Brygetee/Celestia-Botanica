@@ -1,41 +1,79 @@
 {% extends "base.html" %}
 {% block title %}About Celestia Botanica{% endblock %}
-
 {% block content %}
 
-
-
 <div class="about_page">
+    <div class="about_container">
 
-    <section class="about_section">
-        <h1 id="about_page_title">ABOUT CELESTIA BOTANICA</h1>
-        <div class="about_us_page_img_container">
-            <img src="../static/images/florist_arranging_bouquet.jpg" id="about_us_page_img">
-        </div>
+        <header class="about_hero">
+            <p class="about_kicker">Celestia Botanica &middot; Phoenix, Arizona</p>
+            <h1>Florals for Every Occasion</h1>
+            <p class="about_hero_sub">Designed by hand. Indulgent, never out of reach.</p>
+        </header>
 
-        <div class="about_text">
-            <h2>Our Story</h2>
-            <p>Hi, I’m Ramish, and I started Celestia Botanica here in Tampa, Florida because I’ve always believed flowers have a way of making everyday life a little more beautiful. I wanted to create a space where people could enjoy elegant, thoughtfully designed arrangements without feeling like luxury was out of reach.</p>
-        </div>
-            <div class="about_text">
-        <h2>Our Craft</h2>
-        <p>Every piece I make is designed with care and intention. I personally hand-select each flower from local, sustainable growers to make sure it’s fresh, vibrant, and just right for the arrangement. The result is something that doesn’t just look beautiful, it feels like it was made for you.</p>
-
+        <section class="about_section">
+            <h2>What We Create</h2>
+            <div class="about_cards">
+                <article class="about_mini_card">
+                    <h3>Custom Bouquets</h3>
+                    <p>Tell us your colors, your favorite flowers, and the occasion, and we will design something made only for you.</p>
+                </article>
+                <article class="about_mini_card">
+                    <h3>Wedding &amp; Event Florals</h3>
+                    <p>Bridal bouquets, centerpieces, and event florals for celebrations of every size.</p>
+                </article>
+                <article class="about_mini_card">
+                    <h3>Ready-Made Bouquets</h3>
+                    <p>Prefer something ready to go? Choose from our shop and we will finalize the details with you.</p>
+                </article>
             </div>
+            <p class="about_note">For birthdays, anniversaries, sympathy, new babies, corporate gifts, or just because.</p>
+            <p class="about_center"><a href="{{ url_for('gallery') }}" class="about_text_link">See our work in the gallery →</a></p>
+        </section>
 
-                <div class="about_text">
-            <h2>What We Provide</h2>
-            <p>Whether it’s for a wedding, a special event, or a heartfelt gift, my goal is to create arrangements that reflect who you are and what the moment means to you. I know that some floral companies charge far more than they should, so I wanted Celestia Botanica to offer something different — a way for people to experience stunning, high-quality floral designs that feel indulgent but remain attainable.</p>
-        </div>
-                <div class="about_text">
-            <h2>Areas We Serve</h2>
-            <p>We proudly serve the Tampa Bay area, including St. Petersburg, Clearwater, Sarasota, and Lakeland, and we’re always open to traveling a bit farther for larger occasions like weddings and events. Every order is handled personally through a quick call or email, so you can expect attentive service and open communication from start to finish.</p>
-        </div>
-            <p id="gallery_link_text"><a href="{{ url_for('gallery') }}" class="gallery_link">Explore Our Gallery →</a></p>
+        <section class="about_section">
+            <h2>Where We Serve</h2>
+            <div class="about_serve">
+                <p>We serve the Phoenix area and the communities within driving distance.</p>
+                <p class="about_cities">Phoenix &middot; Scottsdale &middot; Tempe &middot; Mesa &middot; Chandler &middot; Gilbert &middot; Glendale &middot; Peoria</p>
+                <p>For weddings and larger events, we are happy to travel a little farther. Not sure whether we reach you? Send an inquiry and we will let you know.</p>
+            </div>
+        </section>
 
+        <section class="about_section">
+            <h2>How It Works</h2>
+            <ol class="about_steps">
+                <li>
+                    <span class="step_number">1</span>
+                    <h3>Send an inquiry</h3>
+                    <p>Tell us your occasion, your date, and the colors and flowers you love.</p>
+                </li>
+                <li>
+                    <span class="step_number">2</span>
+                    <h3>We reply personally</h3>
+                    <p>We talk through the details with you and finalize your order.</p>
+                </li>
+                <li>
+                    <span class="step_number">3</span>
+                    <h3>Blooms arrive</h3>
+                    <p>Your arrangement is made by hand, then delivered fresh or ready for pickup.</p>
+                </li>
+            </ol>
+        </section>
 
-    </section>
+        <section class="about_section">
+            <h2>Our Philosophy</h2>
+            <div class="about_story">
+                <p class="about_lead">Celestia Botanica began with a simple belief: beautiful flowers should feel indulgent without being out of reach.</p>
+                <p>Too often, stunning florals come with an inflated price. We wanted to offer something different: high-quality design that reflects who you are and what the moment means to you, made with close attention to color, texture, and the small details that make a bouquet feel personal.</p>
+            </div>
+        </section>
 
+        <section class="about_closing">
+            <h2>Let’s Create Something Beautiful</h2>
+            <a href="{{ url_for('contact') }}" class="about_button">Begin Your Inquiry</a>
+        </section>
 
+    </div>
 </div>
 {% endblock %}
