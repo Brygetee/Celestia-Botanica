@@ -69,7 +69,8 @@
 /* Desktop override - MUST come AFTER mobile */
 @media (min-width: 769px) {
   .hero_parent {
-    height: 100vh !important;
+    height: calc(100vh - 37px) !important;
+    height: calc(100dvh - 37px) !important;
     max-height: none !important;
   }
 

@@ -96,14 +96,16 @@
 
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.8));
 }
-
+.hero_parent .top_header {
+  padding: 3rem 14px 1rem;
+}
 
 #Celestia_Botanica_Logo{
     text-align: center;
     margin: 0px;
     color: #f3eee0;
-    border: 8px double #c8a96a;
-    border-radius: 6px;
+border: 4px double #c8a96a;
+border-radius: 2px;
     width: 290px;
     padding-top: 10px;
     justify-self: center;
@@ -233,10 +235,10 @@ html, body {
 
 .hero_parent {
   position: relative;
-  height: max(72vh, 640px);
+  height: calc(100vh - 37px);
+  height: calc(100dvh - 37px);
   overflow: hidden;
 }
-
 .hero_parent video {
   display: block;
   position: absolute;
@@ -263,7 +265,7 @@ html, body {
 .hero_parent::before {
   content: "";
   position: absolute;
-  top: 132px;
+  top: 22px;
   right: 22px;
   bottom: 22px;
   left: 22px;
@@ -337,15 +339,17 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 17px 36px;
-  background: var(--burgundy);
-  border: 1px solid #c8a96a;
+  background: linear-gradient(180deg, #d9bf86 0%, #c8a96a 100%);
+  border: 1px solid #ddc99e;
+  outline: 1px solid rgba(109, 0, 22, 0.35);
+  outline-offset: -5px;
   font-family: "Montserrat", sans-serif;
   font-size: 10px;
   letter-spacing: 0.19em;
   line-height: 1.5;
   text-transform: uppercase;
   text-decoration: none;
-  color: #f8f1e4;
+  color: var(--burgundy);
   text-shadow: none;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
@@ -371,7 +375,7 @@ html, body {
 }
 
 @media (max-width: 900px) {
-  .hero_parent::before { top: 118px; right: 14px; bottom: 14px; left: 14px; }
+  .hero_parent::before { top: 14px; right: 14px; bottom: 14px; left: 14px; }
 }
 
 @media (max-width: 650px) {
@@ -599,7 +603,49 @@ html, body {
     line-height: 1.75;
     color: var(--home_ink);
 }
+/*-----------------------------------Areas We Serve ----------------------------------------*/
+.home_serve {
+    text-align: center;
+}
 
+.home_serve .home_heading {
+    margin-bottom: 32px;
+}
+
+.home_serve .home_heading h2 {
+    color: var(--home_burgundy);
+}
+
+.home_serve_text {
+    max-width: 520px;
+    margin: 0 auto;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.3rem;
+    line-height: 1.75;
+    color: var(--home_ink);
+}
+
+.home_cities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 720px;
+    margin: 30px auto 34px;
+    padding: 20px 8px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--home_brown);
+    border-top: 1px solid var(--home_gold_light);
+    border-bottom: 1px solid var(--home_gold_light);
+}
+
+.home_cities span {
+    color: var(--home_gold);
+}
 /*-----------------------------------Homepage Responsive------------------------------------*/
 
 @media (max-width: 900px) {
