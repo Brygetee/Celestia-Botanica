@@ -2,61 +2,87 @@
 {% block title %}Shop{% endblock %}
 {% block content %}
 
+{# Replace with real data from your Flask route later: render_template("shop.html", products=products, featured=featured) #}
+{% set featured = {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "note": "Two dozen long-stem roses, hand-tied and wrapped in linen paper. Our most requested arrangement."} %}
+{% set products = [
+    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "bouquets"},
+    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "arrangements"},
+    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "seasonal"},
+    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "bouquets"},
+    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "arrangements"},
+    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "seasonal"}
+] %}
+
 <div class="shopping_page">
-    <div class="shopping_page_heading">
-        <h1>SHOP THE COLLECTION</h1>
-        <h3>Reserve your floral arrangement for delivery or pickup.</h3>
-    </div>
+    <div class="shopping_page_container">
 
-    <div class="shopping_page_grid">
-        <div class="product_entry">
-            <a href="/"><div class="product_layout">
-                <div class="product_image"><img src="static/images/red_roses.jpg"></div>
+        <div class="shopping_page_heading">
+            <p class="shop_kicker">Fresh Florals <span>✦</span> Made to Order</p>
+            <h1>Shop the Collection</h1>
+            <p class="shop_hero_sub">Reserve your floral arrangement for delivery or pickup.</p>
+            <div class="shop_star_divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+            <p class="shop_services">Local delivery <span>✦</span> Store pickup <span>✦</span> Weddings &amp; events</p>
+        </div>
+
+        <!-- Featured piece -->
+        <a class="shop_featured" href="{{ featured.url }}">
+            <div class="shop_featured_image">
+                <img src="{{ url_for('static', filename='images/' ~ featured.image) }}" alt="{{ featured.name }}">
             </div>
-                <div class="product_title">RED ROSES BOUQUET</div>
-                <div class="product_price">$49.95</div></a>
-        </div>
-            <div class="product_entry">
-        <a href="/"><div class="product_layout">
-            <div class="product_image"><img src="static/images/red_roses.jpg"></div>
-        </div>
-            <div class="product_title">RED ROSES BOUQUET</div>
-            <div class="product_price">$49.95</div></a>
-    </div>
-            <div class="product_entry">
-            <a href="/"><div class="product_layout">
-                <div class="product_image"><img src="static/images/red_roses.jpg"></div>
+            <div class="shop_featured_text">
+                <span class="shop_featured_label">Featured this week</span>
+                <h2>{{ featured.name }}</h2>
+                <p>{{ featured.note }}</p>
+                <span class="shop_featured_price">{{ featured.price }}</span>
+                <span class="shop_button">Reserve this arrangement</span>
             </div>
-                <div class="product_title">RED ROSES BOUQUET</div>
-                <div class="product_price">$49.95</div></a>
-    </div>
-            <div class="product_entry">
-        <a href="/"><div class="product_layout">
-            <div class="product_image"><img src="static/images/red_roses.jpg"></div>
+        </a>
+
+        <!-- Filters -->
+        <div class="shop_filters" role="group" aria-label="Filter arrangements">
+            <button type="button" class="shop_filter is-active" data-filter="all">All</button>
+            <button type="button" class="shop_filter" data-filter="bouquets">Bouquets</button>
+            <button type="button" class="shop_filter" data-filter="arrangements">Arrangements</button>
+            <button type="button" class="shop_filter" data-filter="seasonal">Seasonal</button>
         </div>
-            <div class="product_title">RED ROSES BOUQUET</div>
-            <div class="product_price">$49.95</div></a>
-    </div>
-            <div class="product_entry">
-        <a href="/"><div class="product_layout">
-            <div class="product_image"><img src="static/images/red_roses.jpg"></div>
+
+        <!-- Grid -->
+        <div class="shopping_page_grid">
+            {% for product in products %}
+            <div class="product_entry" data-category="{{ product.category }}">
+                <a href="{{ product.url }}">
+                    <div class="product_image">
+                        <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
+                        <span class="product_reserve">Reserve</span>
+                    </div>
+                    <div class="product_title">{{ product.name }}</div>
+                    <div class="product_price">{{ product.price }}</div>
+                </a>
+            </div>
+            {% endfor %}
         </div>
-            <div class="product_title">RED ROSES BOUQUET</div>
-            <div class="product_price">$49.95</div></a>
-    </div>
-                    <div class="product_entry">
-        <a href="/"><div class="product_layout">
-            <div class="product_image"><img src="static/images/red_roses.jpg"></div>
+
+        <!-- Custom order closing -->
+        <div class="shop_closing">
+            <p class="shop_closing_label">Something else in mind?</p>
+            <h2>Let us design it for you</h2>
+            <p class="shop_closing_text">Weddings, events, sympathy arrangements and custom palettes are all made to order.</p>
+            <a class="shop_closing_button" href="/contact">Request a custom order</a>
         </div>
-            <div class="product_title">RED ROSES BOUQUET</div>
-            <div class="product_price">$49.95</div></a>
-    </div>
 
     </div>
-
-
 </div>
 
-
+<script>
+document.querySelectorAll('.shop_filter').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var f = btn.dataset.filter;
+        document.querySelectorAll('.shop_filter').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        document.querySelectorAll('.product_entry').forEach(function (p) {
+            p.hidden = !(f === 'all' || p.dataset.category === f);
+        });
+    });
+});
+</script>
 
 {% endblock %}

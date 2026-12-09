@@ -39,9 +39,15 @@ if __name__ == "__main__":
 
 
 
-# Todo 3: Change images for the categories section and change wording as well as aesthetic
-# Todo 4: Celestia Botanica difference section needs to change: pic, frame, words,everything
-# Todo 5: Customize footer so it stays on the very bottom and aesthetically looks better (font & color) make sure that it has cta and remove fluff
+# Todo 1: CHANGE SIZE OF CONTACT FORM TO MATCH ABOUT PAGE
+# Todo 2: CREATE BACKEND FOR IT.
+# Todo 3: CORRECT LINKS TO GALLERY PAGE FOR SHOP PAGE
+# Todo 4: FIX CONTACT PAGE HERO
+# Todo 5: FIX FOOTER AND HEADER
+# Todo 6: CREATE A FAQ PAGE
+# Todo 7: DOUBLE CHECK ALL LINKS
+# Todo 7: FIX MOBILE RESPONSIVENESS
+
 
 # Todo: Completed:
 # Todo 1: Find another video appropriate for the homepage, keeping this one for events page

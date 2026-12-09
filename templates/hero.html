@@ -10,7 +10,7 @@
 
 <div class="hero_parent">
 <video autoplay muted loop playsinline id="hero-video">
-    <source src="static/images/hero_flower_video.mp4" type="video/mp4">
+    <source src="{{ url_for('static', filename='images/hero_flower_video.mp4') }}" type="video/mp4">
     Your browser does not support the video tag.
 </video>
     <!--Logo Header-->
@@ -22,11 +22,12 @@
 
 </div>
 
-    <div id="Celestia_Botanica_Logo">
-        <div id="site_title"><span>Celestia Botanica</span></div>
-        <div id="city_title">FLORAL BOUTIQUE</div>
+    <a href="/" class="title_link">
+        <div id="Celestia_Botanica_Logo">
+            <div id="site_title"><span>Celestia Botanica</span></div>
+            <div id="city_title">FLORAL BOUTIQUE</div>
+        </div>
     </a>
-    </div>
 
     <div class="socials hero_header">
 <!-- Instagram -->
@@ -54,9 +55,10 @@
 
     <!--Hero text-->
     <div id="hero_text">
-        Custom Floral Arrangements
-        <p>FROM EVERYDAY BOUQUETS TO WEDDING FLORALS</p>
-        <a href="{{ url_for('shop') }}" id="homepage_shop_button"><b>DISCOVER YOUR ARRANGEMENT</b></a>
+        <h1>Custom Floral Arrangements</h1>
+        <div class="hero_star_divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+        <p>From everyday bouquets to wedding florals</p>
+        <a href="{{ url_for('shop') }}" id="homepage_shop_button"><b>Discover your arrangement</b></a>
     </div>
 </div>
 

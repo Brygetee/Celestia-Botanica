@@ -6,51 +6,61 @@
 
   {% include "hero.html" %}
 
-  {# Categories Section #}
-  <section id="categories_section">
-    <div id="categories_background">
-      <div id="categories_wrapper">
-        <h2 ><a id="categories_title" href="{{url_for('occasions')}}">FOR EVERY MOMENT</a></h2>
+  <div class="home_page">
 
-        <div class="categories_frame">
-
-          <a href="/occasions" class="category_card">
-            <img src="{{ url_for('static', filename='images/wedding_ring.jpg') }}" alt="Occasions & Celebrations"><br>
-            <div class="category_name">OCCASIONS & CELEBRATIONS</div>
-          </a>
-
-          <a href="/luxury-arrangements" class="category_card">
-            <img src="{{ url_for('static', filename='images/red_roses.jpg') }}" alt="Luxury Arrangements"><br>
-            <div class="category_name">EVERYDAY BOUQUETS &<br> LUXURY ARRANGEMENTS</div>
-          </a>
-
-          <a href="/seasonal-collections" class="category_card">
-            <img src="{{ url_for('static', filename='images/fall_flowers_cropped.jpg') }}" alt="Seasonal Collections"><br>
-            <div class="category_name">SEASONAL COLLECTIONS</div>
-          </a>
-
-
-        </div>
+    <section class="home_panel">
+      <div class="home_heading">
+        <p class="home_kicker">Shop by Occasion</p>
+        <h2><a href="{{ url_for('occasions') }}">For Every Moment</a></h2>
+        <div class="home_star_divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
       </div>
-    </div>
-  </section>
 
-  {# Story Section #}
-  <section class="celestia_story">
-    <div class="celestia_story_inner">
-      <div class="celestia_story_image">
+      <div class="home_cards">
+
+        <a href="/occasions" class="home_card">
+          <div class="home_card_image">
+            <img src="{{ url_for('static', filename='images/wedding_ring.jpg') }}" alt="Occasions & Celebrations">
+          </div>
+          <h3>Occasions &amp; Celebrations</h3>
+          <span class="home_card_link">Explore</span>
+        </a>
+
+        <a href="/luxury-arrangements" class="home_card">
+          <div class="home_card_image">
+            <img src="{{ url_for('static', filename='images/red_roses.jpg') }}" alt="Luxury Arrangements">
+          </div>
+          <h3>Everyday Bouquets &amp; Luxury Arrangements</h3>
+          <span class="home_card_link">Explore</span>
+        </a>
+
+        <a href="/seasonal-collections" class="home_card">
+          <div class="home_card_image">
+            <img src="{{ url_for('static', filename='images/fall_flowers_cropped.jpg') }}" alt="Seasonal Collections">
+          </div>
+          <h3>Seasonal Collections</h3>
+          <span class="home_card_link">Explore</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="home_panel home_story">
+      <div class="home_story_image">
         <img src="{{ url_for('static', filename='images/single_flower_hero_image.jpg') }}" alt="two yellow flowers">
       </div>
-      <div class="celestia_story_text">
-        <h3>The Celestia Botanica Difference</h3>
+      <div class="home_story_text">
+        <p class="home_kicker">Our Story</p>
+        <h2>The Celestia Botanica Difference</h2>
         <p>
           At Celestia Botanica, we believe flowers should feel as special as the moments they celebrate.
           We partner with local growers to create fresh, thoughtfully designed arrangements that feel personal, intentional, and unforgettable.
           Every stem is chosen for quality and longevity, giving you a floral experience that feels truly one-of-a-kind.
         </p>
+        <a class="home_text_link" href="/about">Read our story</a>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </div>
 
 </div>
 {% endblock %}
