@@ -189,7 +189,24 @@ border-radius: 2px;
         drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6))
         drop-shadow(0 0 20px rgba(0, 0, 0, 0.5));
 }
+.header_contact {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 30px;
+}
 
+.header_contact a {
+    color: #f3eee0;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.header_contact a:hover {
+    color: #c8a96a;
+}
 
 
 /*----------------------------------Homepage Nav Bar----------------------------------------------*/
@@ -2347,7 +2364,6 @@ body {
     flex: 1;
     height: 5px;
     border-top: 1px solid rgba(170, 139, 85, 0.8);
-    border-bottom: 1px solid rgba(170, 139, 85, 0.8);
 }
 
 .shop_star_divider b {

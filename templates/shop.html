@@ -3,29 +3,26 @@
 {% block content %}
 
 {# Replace with real data from your Flask route later: render_template("shop.html", products=products, featured=featured) #}
-{% set featured = {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "note": "Two dozen long-stem roses, hand-tied and wrapped in linen paper. Our most requested arrangement."} %}
+{% set featured = {"name": "Classic Rose Bouquet", "price": "$45.00", "image": "red_roses.jpg", "url": "/", "note": "Beautiful long-stem roses hand-tied and wrapped in linen paper or a vase. Our most requested arrangement."} %}
 {% set products = [
-    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "bouquets"},
-    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "arrangements"},
-    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "seasonal"},
-    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "bouquets"},
-    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "arrangements"},
-    {"name": "Red Roses Bouquet", "price": "$49.95", "image": "red_roses.jpg", "url": "/", "category": "seasonal"}
+    {"name": "Classic Rose Bouquet", "price": "$45.00", "image": "red_roses.jpg", "url": "/", "category": "bouquets"},
+    {"name": "Velvet Amethyst Bouquet", "price": "$45.00", "image": "custom_bouquet.png", "url": "/", "category": "bouquets"},
+    {"name": "Ivory Garden Bouquet", "price": "$45.00", "image": "yellow__leafy_bouquet.jpg", "url": "/", "category": "bouquets"},
 ] %}
 
 <div class="shopping_page">
     <div class="shopping_page_container">
 
         <div class="shopping_page_heading">
-            <p class="shop_kicker">Fresh Florals <span>✦</span> Made to Order</p>
+            <p class="shop_kicker">Fresh Florals <span>❖</span> Made to Order</p>
             <h1>Shop the Collection</h1>
             <p class="shop_hero_sub">Reserve your floral arrangement for delivery or pickup.</p>
-            <div class="shop_star_divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
-            <p class="shop_services">Local delivery <span>✦</span> Store pickup <span>✦</span> Weddings &amp; events</p>
+            <div class="shop_star_divider" aria-hidden="true"><span></span><b>❖</b><span></span></div>
+            <p class="shop_services">Local delivery <span>❖</span> Store pickup <span>❖</span> Weddings &amp; events</p>
         </div>
 
         <!-- Featured piece -->
-        <a class="shop_featured" href="{{ featured.url }}">
+        <a class="shop_featured" href="{{ url_for('contact') }}">
             <div class="shop_featured_image">
                 <img src="{{ url_for('static', filename='images/' ~ featured.image) }}" alt="{{ featured.name }}">
             </div>
@@ -50,7 +47,7 @@
         <div class="shopping_page_grid">
             {% for product in products %}
             <div class="product_entry" data-category="{{ product.category }}">
-                <a href="{{ product.url }}">
+                <a href="{{ url_for('contact') }}">
                     <div class="product_image">
                         <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
                         <span class="product_reserve">Reserve</span>
