@@ -565,19 +565,23 @@ svg {
   display: none;
 }
 
-.menu_toggle {
+.menu_toggle,
+.topnav a.icon {
+  display: inline-block;
   padding: 8px 10px;
   background: transparent;
   border: 0;
   font-size: 28px;
   line-height: 1;
+  text-decoration: none;
   color: var(--gold);
   text-shadow: 0 0 8px rgba(var(--black-rgb), 0.6);
   filter: drop-shadow(0 0 6px rgba(var(--black-rgb), 0.9));
   cursor: pointer;
 }
 
-.menu_toggle:hover {
+.menu_toggle:hover,
+.topnav a.icon:hover {
   color: var(--gold-light);
 }
 
@@ -652,7 +656,8 @@ svg {
   font-weight: 700;
 }
 
-.mobile_link {
+.mobile_link,
+#myLinks > a:not(.close_btn) {
   display: block;
   padding: 16px 20px;
   font-family: var(--font-display);
@@ -662,8 +667,13 @@ svg {
   color: var(--brown-soft);
 }
 
-.mobile_link:hover {
+.mobile_link:hover,
+#myLinks > a:not(.close_btn):hover {
   color: var(--gold);
+}
+
+.close_btn {
+  text-decoration: none;
 }
 
 /* ---------- Social icons (hidden until accounts are ready) ----------
@@ -840,8 +850,13 @@ svg {
 }
 
 .hero_parent .nav_bar {
-  justify-content: center;
   padding-left: 0;
+}
+
+@media (min-width: 901px) {
+  .hero_parent .nav_bar {
+    justify-content: center;
+  }
 }
 
 .hero_parent .nav_link {
