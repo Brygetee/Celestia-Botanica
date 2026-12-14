@@ -1,56 +1,98 @@
-
-<!--Announcement Bar-->
+<!-- Announcement bar -->
 <div class="announcement-bar">
   <div class="announcement-left">
     Locally sourced, hand-arranged flowers — <b>Freshly delivered to your door</b>
   </div>
   <div class="announcement-right">
-      Delivered fresh  — <b>Across the Phoenix, Arizona area</b>
+    Delivered fresh — <b>Across the Phoenix, Arizona area</b>
   </div>
 </div>
 
-<!--Logo Header-->
-<div class="top_header" >
-    <!----Nav Bar---->
-<div class="nav_bar">
-    <div><a href="/" class="nav_link">HOME</a></div>
-    <div><a href="/shop" class="nav_link">SHOP</a></div>
-     <!---- <div><a href="/occasions" class="nav_link">OCCASIONS</a></div>-->
-    <div><a href="/contact" class="nav_link">CONTACT</a></div>
-    <div><a href="/about" class="nav_link">ABOUT</a></div>
+<!-- Logo header -->
+<div class="top_header">
 
-</div>
+  <!-- Navigation: full links on desktop, hamburger on mobile -->
+  <div class="nav_bar">
 
-    <div id="Celestia_Botanica_Logo">
-    <a href="/" class="title_link">
-        <div id="site_title"><span>Celestia Botanica</span></div>
-        <div id="city_title">FLORAL BOUTIQUE</div>
-    </a>
+    <div class="desktop_nav_links">
+      <div><a href="/" class="nav_link">HOME</a></div>
+      <div><a href="/shop" class="nav_link">SHOP</a></div>
+      <!-- <div><a href="/occasions" class="nav_link">OCCASIONS</a></div> -->
+      <div><a href="/contact" class="nav_link">CONTACT</a></div>
+      <div><a href="/about" class="nav_link">ABOUT</a></div>
     </div>
 
-    <div class="header_contact">
-    <a href="/contact">INQUIRIES & ORDERS</a>
+    <div class="topnav hamburger_menu">
+      <button type="button" class="menu_toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="myLinks">&#9776;</button>
+
+      <div id="myLinks">
+        <button type="button" class="close_btn" id="menuClose" aria-label="Close menu">&#10005;</button>
+
+        <div class="mobile_logo_in_menu">
+          <p class="mobile_site_title">Celestia Botanica</p>
+          <p class="mobile_city_title">FLORAL BOUTIQUE</p>
+        </div>
+
+        <a href="/" class="mobile_link">Home</a>
+        <a href="/shop" class="mobile_link">Shop</a>
+        <a href="/contact" class="mobile_link">Contact</a>
+        <a href="/about" class="mobile_link">About</a>
+
+        <!-- Social icons: add back when accounts are ready
+        <div class="mobile_socials_in_menu">
+          <a href="https://www.instagram.com/celestiabotanicaflorist/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+        </div>
+        -->
+      </div>
+    </div>
+  </div>
+
+  <div id="Celestia_Botanica_Logo">
+    <a href="/" class="title_link">
+      <div id="site_title"><span>Celestia Botanica</span></div>
+      <div id="city_title">FLORAL BOUTIQUE</div>
+    </a>
+  </div>
+
+  <div class="header_contact">
+    <a href="/contact">INQUIRIES &amp; ORDERS</a>
+  </div>
+
+  <!-- Social icons: add back when accounts are ready
+  <div class="socials">
+    <a href="https://www.instagram.com/celestiabotanicaflorist/" aria-label="Instagram" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+  -->
 </div>
-<!--
-    <div class="socials">
-    Instagram
-      <a href="https://www.instagram.com/celestiabotanicaflorist/?igsh=NW8xMmpmdDYwbGI0&utm_source=qr#" aria-label="Instagram" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram-icon lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-      </a>-->
 
-      <!-- Facebook
-      <a href="https://facebook.com" aria-label="Facebook" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook-icon lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      </a>-->
+<!-- Mobile menu behavior -->
+<script>
+  (function () {
+    var toggle = document.getElementById('menuToggle');
+    var menu = document.getElementById('myLinks');
+    var close = document.getElementById('menuClose');
+    if (!toggle || !menu || !close) return;
 
-      <!-- Pinterest
-      <a href="https://pinterest.com" aria-label="Pinterest" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pin-icon lucide-pin"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-      </a>-->
+    function setOpen(open) {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('menu_open', open);
+    }
 
-        <!-- Email
-  <a href="/contact" aria-label="Email">
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-icon lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-  </a>
-    </div>-->
-</div>
+    toggle.addEventListener('click', function () { setOpen(true); });
+    close.addEventListener('click', function () { setOpen(false); });
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
+      if (e.matches) setOpen(false);
+    });
+  })();
+</script>

@@ -8,6 +8,9 @@
     <div class="contact_page_container">
 
         <header class="contact_page_heading">
+                <div class="about_divider" aria-hidden="true">
+        <span></span><b>❖</b><span></span>
+    </div>
             <p class="contact_eyebrow">
                 Celestia Botanica <span>·</span> Phoenix, Arizona
             </p>
@@ -17,6 +20,9 @@
             <p class="contact_subtitle">
                 We'd love to hear what you have in mind.
             </p>
+    <div class="about_divider" aria-hidden="true">
+        <span></span><b>❖</b><span></span>
+    </div>
         </header>
 
         <div class="contact_form_wrapper">
@@ -46,6 +52,23 @@
                         <label for="other">Other</label>
                     </div>
                 </fieldset>
+
+                <!-- Only shown when Reserve Arrangement is selected -->
+                <div class="conditional reserve_details">
+                    <fieldset>
+                        <legend>Choose Your Arrangement</legend>
+
+                        <div class="field">
+                            <label for="selected_arrangement">Available Bouquets</label>
+                            <select id="selected_arrangement" name="selected_arrangement">
+                                <option value="">Select an arrangement</option>
+                                <option value="Classic Rose Bouquet">Classic Rose Bouquet — $45.00</option>
+                                <option value="Velvet Amethyst Bouquet">Velvet Amethyst Bouquet — $45.00</option>
+                                <option value="Ivory Garden Bouquet">Ivory Garden Bouquet — $45.00</option>
+                            </select>
+                        </div>
+                    </fieldset>
+                </div>
 
                 <fieldset>
                     <legend>Contact Information</legend>
@@ -96,7 +119,7 @@
                                 <option value="anniversary">Anniversary</option>
                                 <option value="wedding">Wedding</option>
                                 <option value="sympathy">Sympathy</option>
-                                <option value="new_baby">New Baby</option>
+                                <option value="new_baby">Welcoming a New Arrival</option>
                                 <option value="corporate">Corporate</option>
                                 <option value="just_because">Just Because</option>
                                 <option value="other">Other</option>
@@ -112,7 +135,7 @@
                             <label for="budget">Budget</label>
                             <select id="budget" name="budget">
                                 <option value="">Select a range</option>
-                                <option value="under_100">Under $100</option>
+                                <option value="45_100">$45 – $100</option>
                                 <option value="100_200">$100 – $200</option>
                                 <option value="200_400">$200 – $400</option>
                                 <option value="400_plus">$400+</option>
@@ -121,8 +144,21 @@
                         </div>
 
                         <div class="field">
-                            <label for="palette">Colors &amp; Favorite Flowers</label>
+                            <label for="palette">Preferred Colors &amp; Flowers</label>
                             <input type="text" id="palette" name="palette" placeholder="Blush, ivory, garden roses">
+                        </div>
+
+                        <div class="field field_wide">
+                            <label for="arrangement_style">Preferred Arrangement Style</label>
+                            <select id="arrangement_style" name="arrangement_style">
+                                <option value="">Select a style</option>
+                                <option value="classic_timeless">Classic &amp; Timeless</option>
+                                <option value="romantic_soft">Romantic &amp; Soft</option>
+                                <option value="modern_minimal">Modern &amp; Minimal</option>
+                                <option value="bold_dramatic">Bold &amp; Dramatic</option>
+                                <option value="garden_inspired">Garden-Inspired</option>
+                                <option value="not_sure">Not Sure Yet</option>
+                            </select>
                         </div>
 
                         <div class="field field_wide">
@@ -179,6 +215,7 @@
                             <input type="text" id="card_message" name="card_message" placeholder="Anything you'd like written on the card">
                         </div>
                     </div>
+
                 </fieldset>
 
                 <fieldset>
@@ -210,9 +247,72 @@
                     Every inquiry receives a personal reply. We look forward to connecting with you.
                 </p>
 
+                <!-- Spam protection -->
+               <div class="form_extra" aria-hidden="true">
+    <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+    >
+</div>
+
             </form>
         </div>
     </div>
 </section>
+
+<script>
+// Show the relevant extra fields based on the customer's selections.
+document.addEventListener('DOMContentLoaded', function () {
+    const reasonOptions = document.querySelectorAll('input[name="reason"]');
+    const reserveDetails = document.querySelector('.reserve_details');
+    const eventDetails = document.querySelector('.event_details');
+    const fulfillmentOptions = document.querySelectorAll('input[name="fulfillment"]');
+    const deliveryDetails = document.querySelector('.delivery_details');
+
+    function toggleReserveDetails() {
+        const selectedReason = document.querySelector('input[name="reason"]:checked');
+
+        reserveDetails.style.display =
+            selectedReason && selectedReason.value === 'reserve_arrangement'
+                ? 'block'
+                : 'none';
+    }
+
+    function toggleEventDetails() {
+        const selectedReason = document.querySelector('input[name="reason"]:checked');
+
+        eventDetails.style.display =
+            selectedReason && selectedReason.value === 'wedding_event_florals'
+                ? 'grid'
+                : 'none';
+    }
+
+    function toggleDeliveryDetails() {
+        const selectedFulfillment = document.querySelector('input[name="fulfillment"]:checked');
+
+        deliveryDetails.style.display =
+            selectedFulfillment && selectedFulfillment.value === 'delivery'
+                ? 'grid'
+                : 'none';
+    }
+
+    reasonOptions.forEach(function (option) {
+        option.addEventListener('change', function () {
+            toggleReserveDetails();
+            toggleEventDetails();
+        });
+    });
+
+    fulfillmentOptions.forEach(function (option) {
+        option.addEventListener('change', toggleDeliveryDetails);
+    });
+
+    toggleReserveDetails();
+    toggleEventDetails();
+    toggleDeliveryDetails();
+});
+</script>
 
 {% endblock %}

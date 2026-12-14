@@ -12,6 +12,8 @@ def about():
 
 @app.route("/contact")
 def contact():
+    #if request.form.get("website"):
+     #   return redirect(url_for("contact"))
     return render_template("contact.html")
 
 @app.route("/shop")
