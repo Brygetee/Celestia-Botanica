@@ -26,7 +26,13 @@
         </header>
 
         <div class="contact_form_wrapper">
-
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="form_flash form_flash_{{ category }}">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
             <form class="contact_form" method="post">
 
                 <fieldset>

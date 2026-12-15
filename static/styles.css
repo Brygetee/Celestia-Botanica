@@ -3439,7 +3439,28 @@ svg {
 .contact_form:has(#fulfill_delivery:checked) .delivery_details {
   display: grid;
 }
+.conditional { display: none; }
 
+.event_details,
+.delivery_details {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form_extra {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+}
+
+.form_flash {
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+.form_flash_success { background: #eef5ee; color: #2f5d34; }
+.form_flash_error   { background: #fbeeee; color: #8a2f2f; }
 /* ---------- Submit ---------- */
 
 .contact_submit {
