@@ -82,7 +82,7 @@
   --gold-line: rgba(var(--gold-muted-rgb), 0.42);
   --gold-border: rgba(var(--gold-muted-rgb), 0.75);
   --linen-wash: linear-gradient(rgba(var(--linen-rgb), 0.48), rgba(var(--linen-rgb), 0.48));
-  --linen-image: url("../static/images/linen_background.jpg");
+  --linen-image: url("../static/images/linen_background.webp");
 
   /* Shadows */
   --shadow-panel: 0 18px 45px rgba(var(--shadow-brown-rgb), 0.13),
